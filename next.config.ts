@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 const config: NextConfig = {
-  serverExternalPackages: ['pg', 'bcryptjs', 'pdfkit'],
+  // exceljs 하위 unzipper의 선택 의존성(@aws-sdk/client-s3)을 번들러가 해석하지 않게 한다.
+  serverExternalPackages: ['pg', 'bcryptjs', 'pdfkit', 'exceljs'],
   outputFileTracingIncludes: {
     '/api/uses/**': ['./assets/fonts/**/*', './node_modules/pdfkit/js/**/*'],
     '/api/statements/**': ['./assets/fonts/**/*', './node_modules/pdfkit/js/**/*'],
